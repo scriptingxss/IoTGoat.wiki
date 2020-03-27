@@ -1,6 +1,6 @@
 # Challenges
 
-Listed below are vulnerability challenges included in IoTGoat. This page will be updated as new challenges and vulnerabilities are introduced. For assistance, follow OWASP methodologies and testing guides such as the [Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm/) and [Web Security Testing Guide](https://github.com/OWASP/wstg/tree/master/document). 
+Listed below are vulnerability challenges included in IoTGoat. If a crucial challenge is missing, please reach out to the project leaders, file an issue, or submit a pull request. As new challenges and vulnerabilities are introduced, this page will be updated. For assistance, follow OWASP methodologies and testing guides such as the [Firmware Security Testing Methodology](https://github.com/scriptingxss/owasp-fstm/) and [Web Security Testing Guide](https://github.com/OWASP/wstg/tree/master/document). 
 
 No 1: Weak, Guessable, or Hardcoded Passwords:
 
