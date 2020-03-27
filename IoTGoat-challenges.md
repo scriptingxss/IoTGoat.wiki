@@ -9,7 +9,7 @@ No 1: Weak, Guessable, or Hardcoded Passwords:
 No 2: Insecure Network Services:
 - [x] Vulnerable miniupnp configuration allowing unauthorized devices permission to modify network configurations such as firewall rules. This attack can be demonstrated using the [Miranda tool](https://tools.kali.org/information-gathering/miranda)
 - [x] Legacy network services listening upon start up. 
-- [x] Dnsmasq is vulnerable to heap and stack overflows. See Dnsmasq setup instructions.
+- [x] Dnsmasq is vulnerable to heap and stack overflows. See [Dnsmasq setup instructions](https://github.com/scriptingxss/IoTGoat/wiki/Dnsmasq-exercise-setup).
 
 No 3: Insecure Ecosystem Interfaces:
 
