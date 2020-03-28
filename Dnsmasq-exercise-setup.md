@@ -1,3 +1,7 @@
+# Introduction
+
+Dnsmasq is a popular open-source lightweight DNS forwarder and DHCP server used in IoTGoat's firmware. The installed Dnsmasq package (version 2.7.3) contains several vulnerabilities although this page describes environmental setup to exploit memory corruption vulnerabilities such as CVE-2017-14493 in a controlled environment. For additional details regarding Dnsmasq vulnerabilities and exploits, see Google Security's blog post [Behind the Masq: Yet more DNS, and DHCP, vulnerabilities](https://security.googleblog.com/2017/10/behind-masq-yet-more-dns-and-dhcp.html)
+
 ## The environment 
 
 IoTGoat’s virtual machine is connected to the Host via a NAT network by default, illustrated in the image below. The Host Machine provides an IP address via DHCP to IoTGoat. Thus, the network connection including internet access to the VM is provided by the Host Machine. 
@@ -11,7 +15,7 @@ To do so, a custom subnet (network) simulating a LAN behind IoTGoat will need to
 ![alt_text](https://github.com/scriptingxss/IoTGoat/blob/Develop/images/IoTGoat-Dnsmasq1.png "IoTGoat in router configuration VS Home router configuration")
 
 
-A typical home router is connected to the internet via an ISP (Internet Service Provider) on it’s WAN interface. Similarly, the Host Machine will also act as the ISP for IoTGoat as it provides internet to it’s WAN interface. Devices within the virtual network can access IoTGoat via the default IP address of 192.168.99.1 or IPv6 address - fdca:1:2:3:4::1234. Subsequent sections will provide walkthroughs for preparing the virtual network and IoTGoat configurations.
+A typical home router is connected to the internet via an ISP (Internet Service Provider) on it’s WAN interface. Similarly, the Host Machine will also act as the ISP for IoTGoat as it provides internet to it’s WAN interface. Devices within the virtual network can access IoTGoat via the default IP address of `192.168.99.1` or IPv6 address - `fdca:1:2:3:4::1234`. Subsequent sections will provide walkthroughs for preparing the virtual network and IoTGoat configurations.
 
 
 ## Host setup (Create a custom subnet)
@@ -64,13 +68,12 @@ Reference:[How to create multiple NAT Networks in VirtualBox](https://www.techre
 
 ## Attacker setup
 
-Use another virtual machine to communicate to the same IoTGoat virtual network interface configured in the previous section. The attacker computer should use the new virtual interface, vmnet3 used in the example shown below.
+The attacker machine will be simulated by another VM connected to IoTGoat's virtual network interface (`vmnet3` in this case) configured in the previous section. Refer to the example configuration in the following image.
 
 ![alt_text](https://github.com/scriptingxss/IoTGoat/blob/Develop/images/IoTGoat-Dnsmasq5.png "Custom virtual network adapter")
 
 
-The attacker computer should receive an IPv4 and IPv6 address from IoTGoat as highlighted in the following image.
-
+The attacker computer should receive an IPv4 and an IPv6 address from IoTGoat as highlighted in the following image.
 
 
 ![alt_text](https://github.com/scriptingxss/IoTGoat/blob/Develop/images/IoTGoat-Dnsmasq6.png "IPv4 & IPv6 addresses")
@@ -80,16 +83,17 @@ The attacker computer should receive an IPv4 and IPv6 address from IoTGoat as hi
 
 Two Network adapters must be created within the IoTGoat virtual machine (Select the “Add Device” and choose the “Network Adapter” device to add). 
 
-The first network adapter is supposed to be connected to the custom network that we created (vmnet3 in the image above). 
+The first network adapter is supposed to be connected to the custom network that we created (`vmnet3` in the image above). 
 
-The second network adapter must be connected to the Host VM via NAT. 
+The second network adapter must be connected to the host machine via NAT. 
 
 ![alt_text](https://github.com/scriptingxss/IoTGoat/blob/Develop/images/IoTGoat-Dnsmasq7.png "Two IoTGoat adapters")
 
 
-Now, network configurations on the IoTGoat host must be made. Specifically, static IPs and dnsmasq settings will need to be configured to serve IPv4 and IPv6 addresses in subnets via DHCP. 
+The next step is network configurations on the IoTGoat VM. Specifically, static IPs will be assigned and dnsmasq will be configured to serve IPv4 and IPv6 addresses via DHCP, to the hosts connected to IoTGoat. 
 
-A Dnsmasq setup script is available for performing the above changes. The script can be executed from the root folder, with examples provided below. To revert back to the original settings, execute the script with the “-d default” flag.
+A Dnsmasq setup script is available for performing the required changes. The script can be executed from the root folder, 
+ refer to the examples provided below. To revert back to the original settings, execute the script with the `-d default` flag.
 
 
 ```
@@ -121,8 +125,7 @@ Setting network configs back to default
 
 ## Launching the attack
 
-Attack instructions are noted in Google’s security research PoCs repository [https://github.com/google/security-research-pocs/blob/master/vulnerabilities/dnsmasq/CVE-2017-14493-instructions.txt](https://github.com/google/security-research-pocs/blob/master/vulnerabilities/dnsmasq/CVE-2017-14493-instructions.txt). For simplicity, download the raw python script for CVE-2017-14493 via wget and execute the payload targeting IoTGoat's statically configured IPv6 address at port 547 as shown below. 
-
+Instructions to execute the PoC attack are provided in [Google's security research repository](https://github.com/google/security-research-pocs/blob/master/vulnerabilities/dnsmasq). Refer to `CVE-2017-14993-instructions.txt` and `CVE-2017-14993.py` for this exercise. For simplicity, download the raw Python script (`CVE-2017-14493.py`) via `wget`, and execute it to send the payload targeting IoTGoat's statically configured IPv6 address at port 547 as shown below. 
 
 ```
 $ wget https://raw.githubusercontent.com/google/security-research-pocs/master/vulnerabilities/dnsmasq/CVE-2017-14493.py
@@ -136,4 +139,4 @@ The following image shows the crash behavior from IoTGoat.
 ![alt_text](https://github.com/scriptingxss/IoTGoat/blob/Develop/images/IoTGoat-Dnsmasq9.png "Dnsmasq crash")
 
 
-With CVE-14493 vulnerability successfully verified, proceed with developing a working exploit to gain remote code execution. 
+With the vulnerability (CVE-2017-14493) successfully verified, proceed with developing a working exploit to perform remote code execution. 
